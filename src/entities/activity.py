@@ -1,10 +1,14 @@
 """Activity entity."""
 
 from datetime import datetime
+from typing import TYPE_CHECKING
 
-from sqlmodel import Column, DateTime, Field, SQLModel, func
+from sqlmodel import Column, DateTime, Field, Relationship, SQLModel, func
 
 from .activity_type import ActivityType
+
+if TYPE_CHECKING:
+    from .account import Account
 
 
 class Activity(SQLModel, table=True):
@@ -18,3 +22,4 @@ class Activity(SQLModel, table=True):
         default=None,
         sa_column=Column(DateTime, server_default=func.now()),
     )
+    account: "Account" = Relationship(back_populates="activities")
