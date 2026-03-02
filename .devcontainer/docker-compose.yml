@@ -1,0 +1,23 @@
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/python:3.14
+    command: sleep infinity
+    volumes:
+      - ../:/workspace
+    depends_on:
+      - db
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: bank
+    ports:
+      - "5432:5432"
+    volumes:
+      - orm-demo-data:/var/lib/postgresql
+
+volumes:
+  orm-demo-data:
