@@ -5,7 +5,28 @@ across multiple files, as well as the implementation of pytest hooks to customiz
 execution lifecycle (e.g., adding command-line options or modifying how tests are collected).
 """
 
+from collections.abc import Generator
+
 import pytest
+from sqlalchemy import Engine
+from sqlmodel import Session, SQLModel, create_engine
+
+TEST_DATABASE_URL = "postgresql://postgres:mysecretpassword@db:5432/bank_test"
+
+
+@pytest.fixture(scope="session")
+def engine() -> Engine:
+    """Create a test engine pointing at the test database."""
+    return create_engine(TEST_DATABASE_URL, echo=True)
+
+
+@pytest.fixture
+def session(engine: Engine) -> Generator[Session, None, None]:
+    """Create all tables before each test and drop them after."""
+    SQLModel.metadata.create_all(engine)
+    with Session(engine) as session:
+        yield session
+    SQLModel.metadata.drop_all(engine)
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:

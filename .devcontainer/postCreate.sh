@@ -18,3 +18,8 @@ export PATH="$HOME/.local/bin:$PATH"
 # `--frozen` ensures the lockfile is respected (deterministic installs).
 # `--group dev` installs our dev tools (pytest, pyright, etc.) into the same project-local `.venv`.
 uv sync --frozen --group dev
+
+# 4) Bootstrap the development databases and seed data.
+# `PYTHONPATH=src` is required because reset_db.py imports from the top-level
+# `src` packages (db, entities) that are not installed as a package.
+PYTHONPATH=src uv run python -m util.reset_db

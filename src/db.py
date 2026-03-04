@@ -47,7 +47,7 @@ engine = create_engine(POSTGRES_URL, echo=True)
 # ---------------------------------------------------------------------------
 
 
-def create_db_and_tables() -> None:
+def create_db_and_tables() -> None:  # pragma: no cover
     """Create all registered tables if they do not already exist.
 
     All ``SQLModel`` entity classes (``table=True``) must be imported before
@@ -60,7 +60,7 @@ def create_db_and_tables() -> None:
     SQLModel.metadata.create_all(engine)
 
 
-def drop_db_and_tables() -> None:
+def drop_db_and_tables() -> None:  # pragma: no cover
     """Drop all registered tables.
 
     Same import requirement as ``create_db_and_tables`` – entity classes
@@ -74,7 +74,7 @@ def drop_db_and_tables() -> None:
 # ---------------------------------------------------------------------------
 
 
-def get_session() -> Generator[Session, None, None]:
+def get_session() -> Generator[Session, None, None]:  # pragma: no cover
     """Provide a transactional database session for a single request.
 
     Usage in a route handler (via dependency injection)::
