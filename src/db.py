@@ -40,7 +40,7 @@ POSTGRES_URL = "postgresql://postgres:mysecretpassword@db:5432/bank"
 # ``echo=True`` prints every SQL statement to stdout which is invaluable
 # while learning.  Turn it off (``echo=False``) in production.
 
-engine = create_engine(POSTGRES_URL, echo=True)
+engine = create_engine(POSTGRES_URL, echo=False)
 
 # ---------------------------------------------------------------------------
 # Schema helpers
